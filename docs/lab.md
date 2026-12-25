@@ -37,3 +37,27 @@ should run itself. A technique that fires here and not there tells you what to c
 - Record per artifact: Defender verdict, Sysmon noise, time-to-detect. Anything above ~30s of
   process lifetime on a 60s beacon re-tunes the profile before it goes out.
 - Keep the lab offline from the target. Testing against the target is not testing.
+
+## Measured result — first run (2026-12-25)
+
+Victim: Debian 12 cloud image, 2 vCPU, KVM, auditd with execve/connect/tmpwatch/binexec rules.
+Implant: sliver linux/amd64, http over the working free tunnel, sleep 60-90s.
+
+Outcome in ~8 minutes:
+
+| Signal | Count |
+|---|---|
+| `execve` for the implant path (`/tmp/ld`) | 2 |
+| `execve` total (includes the tasks we ran) | 152 |
+| `connect` records | 955 |
+| `binexec` on `/usr/bin/*` | 299 |
+
+Full records: `artifacts/_lab/evidence.txt`.
+
+Verdict: **auditd sees a default sliver implant immediately and completely.** Every exec, every
+beacon connect. That is the honest baseline — sliver defaults are quiet against a *network* sensor
+and loud against a *host* one. What actually helps, in order: run from a path that is not `/tmp`
+(`/dev/shm`, a spool dir), rename the binary to something boring, `--skip-symbols` (done), memfd
+execution, and a wider sleep on hosts with high entropy in process tables.
+
+No Defender run yet — that needs the Windows image and is the next lab increment.

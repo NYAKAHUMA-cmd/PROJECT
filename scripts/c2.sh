@@ -10,8 +10,8 @@
 set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 MODE="${1:?usage: c2.sh up|url|status|down <tag> [--os] [--proto]}"
-TAG="${2:?tag}"
-shift 2
+TAG="${2:-default}"
+shift 2 2>/dev/null || shift 1 2>/dev/null || true
 
 PORT="${SLIVER_PORT:-8443}"
 LOGD="$ROOT/state/c2"; mkdir -p "$LOGD"
