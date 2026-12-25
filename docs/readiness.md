@@ -15,12 +15,20 @@ pacu, cloudfox, enumerate-iam, scoutsuite, prowler, roadrecon, o365spray, azureh
 peirates, exploitdb/searchsploit, routersploit, gophish, nim, pypykatz, donpapi, john, rclone, 7z,
 jq, interactsh, proxychains4, tor, wireguard-tools, age, SecLists.
 
+## C2 and delivery — now standing
+
+- `sliver-server` / `sliver-client` installed (`/usr/local/bin`).
+- `evilginx` 3.3.0 built from source, `~/tools/evilginx`.
+- `gophish` installed.
+- Windows toolkit complete in `~/tools/win` via `scripts/fetch-win.sh` (mimikatz, Rubeus,
+  Seatbelt, SharpHound, SharpGPOAbuse, SharpSCCM, PowerUpSQL, potatoes, winPEAS, ysoserial).
+
 ## Manual, by design
 
 - `metasploit-framework` — Rapid7 installer, ~1.5 GB. Installer command in `tools.md`.
 - `aadinternals` — needs PowerShell (`snap install powershell`), then `Install-Module`.
-- Windows-side binaries (`mimikatz`, `rubeus`, `sharphound`, `seatbelt`, `winpeas`, potatoes,
-  `ysoserial` jar) live in `~/tools/win` and are copied to the target, not executed here.
+- Phishing needs a domain + TLS for evilginx/gophish; both run clean without one on a local lab.
+- Detection lab: `/dev/kvm` exists, so local VMs are viable; images are a download, not a cost.
 
 ## API keys still needed (degraded without)
 

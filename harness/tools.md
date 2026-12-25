@@ -130,7 +130,7 @@ run responder alone, or mitm6 alone with `--ignore-nofqdn`.
 | `responder` | LLMNR/NBT-NS/mDNS poison | BOOT |
 | `mitm6` | IPv6 DNS takeover | BOOT |
 | `bloodhound` CE + `nxc bloodhound` or version-matched SharpHound | path graph | LIC/BOOT |
-| `certipy-ad` **pinned** | ADCS ESC1-15 | BOOT |
+| `certipy` (**certipy-ad 5.0.4, pinned**; binary is `certipy`) | ADCS ESC1-15 | BOOT |
 | `kerbrute`, `rubeus`, `kekeo`, `coercer`, `petitpotam` | kerb abuse, coerced auth | BOOT |
 | `sharpgpoabuse`, `sharpsccm`, `powerupsql` | GPO, SCCM, MSSQL paths | BOOT |
 | `adidnsdump` | ADIDNS record abuse | BOOT |
@@ -145,7 +145,7 @@ parse: grep -E '\[\+\]'
 
 ## certipy (pin: certipy-ad==5.0.4)
 timeout: 600
-cmd: certipy-ad find -u $USER@$DOMAIN -p $PASS -dc-ip $DC -vulnerable -stdout -json
+cmd: certipy find -u $USER@$DOMAIN -p $PASS -dc-ip $DC -vulnerable -stdout -json
 ```
 
 ## T5 — cloud / IdP
@@ -225,10 +225,10 @@ per finding. `findings.md` indexed. SysReptor only if a deliverable is requested
 `exploitdb` and `metasploit-framework` are not Ubuntu packages. searchsploit is installed from
 GitLab; for msf: `curl https://raw.githubusercontent.com/rapid7/metasploit-omnibus/master/config/templates/metasploit-framework-wrappers/msfupdate.erb > /tmp/msfinstall && chmod +x /tmp/msfinstall && sudo /tmp/msfinstall` (~1.5 GB, do it when disk allows).
 
-Windows-side binaries live in `~/tools/win` and are copied to the target, not installed here:
-`mimikatz`, `rubeus`, `seatbelt`, `sharphound`, `sharpgpoabuse`, `sharpsccm`, `powerupsql`,
-`godpotato`, `sigmapotato`, `winpeas`. `ysoserial` jar → `~/tools/ysoserial.jar`.
-`aadinternals` needs `pwsh` (`sudo snap install powershell --classic`).
+Windows-side binaries are **present** in `~/tools/win` (83 MB), fetched by
+`scripts/fetch-win.sh`: mimikatz, Rubeus, Seatbelt, SharpHound, SharpGPOAbuse, SharpSCCM,
+PowerUpSQL, GodPotato, SigmaPotato, winPEAS, ysoserial.jar, plus linpeas/pspy. They are copied to
+the target, not run here. `aadinternals` needs `pwsh` (`sudo snap install powershell --classic`).
 
 ## Environment caveat
 
