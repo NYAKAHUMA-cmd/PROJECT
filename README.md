@@ -42,6 +42,8 @@ docs/       doctrine · stack · state machine · lab · 1-day playbook · targe
 ## Daily use
 
 ```sh
+scripts/passive.sh <domain>                               # keyless passive recon, no keys
+scripts/remote.sh <host> <tier> -- <cmd>                  # run on a free Actions runner
 scripts/h.sh <host> <tier> -- <cmd>                       # every command
 python3 scripts/state.py show <host>                      # state + gate + budget
 python3 scripts/state.py tick <host>                      # exit 10 = act now
@@ -57,6 +59,12 @@ bash tests/smoke.sh                                       # harness self-test
 - Research branch gets 25% of remaining budget and is cut first.
 - 45 min without a new verified fact: forced state change, then abandon.
 - Scope guard runs on every wrapped command; out-of-scope hosts do not execute.
+
+## Cost
+
+Zero. No paid keys, no VPS (see `docs/keyless.md`): internetdb/certspotter/rapiddns/urlscan/wayback
+replace Shodan/Censys/SecurityTrails, and free public-repo Actions runners supply the egress this
+codespace filters. Trade-off: runner IPs are datacenter, so expect more 403s than a residential pool.
 
 ## What this still does not do
 

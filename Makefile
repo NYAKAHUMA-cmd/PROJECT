@@ -1,4 +1,4 @@
-.PHONY: help check bootstrap preflight smoke states verdicts clean
+.PHONY: help check bootstrap preflight smoke states verdicts passive remote clean
 HOST ?=
 
 help:
@@ -21,6 +21,12 @@ states:           ## print the state table
 
 verdicts:         ## list verdicts
 	python3 scripts/verify.py --list
+
+passive:          ## keyless passive recon for HOST=<domain>
+	./scripts/passive.sh $(HOST)
+
+remote:           ## run a command on a free Actions runner: HOST= CMD=
+	./scripts/remote.sh $(HOST) remote -- $(CMD)
 
 clean:            ## drop engagement data (keeps harness)
 	rm -rf artifacts state verdicts reports engagements/current
