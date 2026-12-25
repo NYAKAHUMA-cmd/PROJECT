@@ -20,6 +20,9 @@ jq, interactsh, proxychains4, tor, wireguard-tools, age, SecLists.
 - `sliver-server` / `sliver-client` installed and **verified end to end**: implant → trycloudflare
   → cloudflared → listener, `whoami`/`pwd` executed over the session. See `docs/c2.md`.
 - `cloudflared` (free tunnels), `evilginx` 3.3.0 built from source (`~/tools/evilginx`).
+- Redirector worker written and validated under `wrangler dev --local`; only `wrangler login` (free,
+  no card) is outstanding before `scripts/deploy.sh` can ship it.
+- Detection lab built and run: Debian 12 KVM victim, auditd, implant measured. `docs/lab.md`.
 - `gophish` installed.
 - Windows toolkit complete in `~/tools/win` via `scripts/fetch-win.sh` (mimikatz, Rubeus,
   Seatbelt, SharpHound, SharpGPOAbuse, SharpSCCM, PowerUpSQL, potatoes, winPEAS, ysoserial).
