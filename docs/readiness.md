@@ -17,8 +17,9 @@ jq, interactsh, proxychains4, tor, wireguard-tools, age, SecLists.
 
 ## C2 and delivery — now standing
 
-- `sliver-server` / `sliver-client` installed (`/usr/local/bin`).
-- `evilginx` 3.3.0 built from source, `~/tools/evilginx`.
+- `sliver-server` / `sliver-client` installed and **verified end to end**: implant → trycloudflare
+  → cloudflared → listener, `whoami`/`pwd` executed over the session. See `docs/c2.md`.
+- `cloudflared` (free tunnels), `evilginx` 3.3.0 built from source (`~/tools/evilginx`).
 - `gophish` installed.
 - Windows toolkit complete in `~/tools/win` via `scripts/fetch-win.sh` (mimikatz, Rubeus,
   Seatbelt, SharpHound, SharpGPOAbuse, SharpSCCM, PowerUpSQL, potatoes, winPEAS, ysoserial).

