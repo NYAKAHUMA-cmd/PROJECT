@@ -1,0 +1,1 @@
+{"path":"/api/auth/mfaSetup","message":"usernameOrEmail: must not be blank","errorDescription":"INVALID_REQUEST_BODY","statusCode":400,"localDateTime":[2026,12,26,23,29,27,350415444]}

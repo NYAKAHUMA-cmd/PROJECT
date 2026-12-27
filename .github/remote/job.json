@@ -1,5 +1,5 @@
 {
-  "host": "example.com",
-  "tier": "passive",
-  "command": "bash scripts/passive.sh example.com"
+  "host": "alpha.ucu.ac.ug",
+  "tier": "remote",
+  "command": "bash -c curl -s -m 20 -o /dev/null -w 'root:%{http_code}\\n' https://alpha.ucu.ac.ug/; curl -s -m 20 -X POST https://alpha.ucu.ac.ug/alpha-api/auth/signin -H 'Content-Type: application/json' --data '{\"usernameOrEmail\":\"flubega@ucu.ac.ug\",\"password\":\"Frank@2026\"}' | head -c 150"
 }

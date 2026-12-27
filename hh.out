@@ -1,0 +1,1 @@
+{"path":"/api/hr/perfomance/getstudentsemesterlecturercourses","message":"Request method 'GET' is not supported","errorDescription":"METHOD_NOT_ALLOWED","statusCode":405,"localDateTime":[2026,12,26,23,1,45,338144813]}
