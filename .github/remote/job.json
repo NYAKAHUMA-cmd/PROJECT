@@ -1,5 +1,5 @@
 {
-  "host": "alpha.ucu.ac.ug",
+  "host": "moodle.ucu.ac.ug",
   "tier": "remote",
-  "command": "curl -s -m 20 -o /dev/null -w \"root:%{http_code}\" https://alpha.ucu.ac.ug/"
+  "command": "curl -s -m 20 -o /dev/null -w \"%{http_code}\" https://moodle.ucu.ac.ug/login/index.php"
 }
