@@ -48,7 +48,7 @@ jobs:
           HOST: ${{ steps.job.outputs.host }}
           TIER: ${{ steps.job.outputs.tier }}
           CMD: ${{ steps.job.outputs.command }}
-        run: bash scripts/h.sh "$HOST" "$TIER" -- $CMD
+        run: bash scripts/h.sh "$HOST" "$TIER" -- bash -c "$CMD"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
