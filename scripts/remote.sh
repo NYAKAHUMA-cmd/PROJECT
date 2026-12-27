@@ -13,12 +13,14 @@ TIER="${2:?tier}"; shift 2; [ "${1:-}" = "--" ] && shift
 CMD="$*"
 [ -n "$CMD" ] || { echo "no command" >&2; exit 2; }
 cd "$ROOT"
+# prefer a remote the current gh account can actually push to
+REMOTE="$(git remote | grep -x mine || echo origin)"
 
 mkdir -p .github/remote
 jq -n --arg h "$HOST" --arg t "$TIER" --arg c "$CMD" '{host:$h,tier:$t,command:$c}' > .github/remote/job.json
 git add -A
 git diff --cached --quiet || git commit -q -m "egress: $HOST $TIER"
-git push -q origin HEAD || { echo "push failed" >&2; exit 1; }
+git push -q "$REMOTE" HEAD || { echo "push failed" >&2; exit 1; }
 echo "dispatched via push: $CMD"
 
 SHA="$(git rev-parse HEAD)"
