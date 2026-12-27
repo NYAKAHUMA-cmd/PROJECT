@@ -1,5 +1,5 @@
 {
   "host": "alpha.ucu.ac.ug",
   "tier": "remote",
-  "command": "bash -c curl -s -m 20 -o /dev/null -w 'root:%{http_code}\\n' https://alpha.ucu.ac.ug/"
+  "command": "curl -s -m 20 -o /dev/null -w \"root:%{http_code}\" https://alpha.ucu.ac.ug/"
 }
